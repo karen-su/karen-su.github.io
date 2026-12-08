@@ -192,6 +192,12 @@ p { margin: 0; }
   color: var(--accent);
   margin-bottom: 1.25rem;
 }
+/* On small screens the city shortens to NYC so the eyebrow fits on one line. */
+.eyebrow__short { display: none; }
+@media (max-width: 640px) {
+  .eyebrow__long { display: none; }
+  .eyebrow__short { display: inline; }
+}
 
 .hero h1 {
   font-size: var(--h1-size);
@@ -241,6 +247,12 @@ p { margin: 0; }
   0%, 60%, 100% { transform: translateY(0); }
   75% { transform: translateY(3px); }
   90% { transform: translateY(0); }
+}
+
+/* Phones: more air in the homepage hero, between the headline and the intro, and above "View selected work". */
+@media (max-width: 640px) {
+  .th__lede { margin-top: 3.25rem; }
+  .scroll-cue { margin-top: 3.5rem; }
 }
 
 .hero__portrait {
@@ -425,7 +437,8 @@ p { margin: 0; }
   transition: transform 0.5s var(--ease);
 }
 /* Plain covers zoom gently; layered covers (with .card__pop) animate their parts instead. */
-.card__link:hover .card__media:not(:has(.card__pop)) > img { transform: scale(1.035); }
+.card__link:hover .card__media:not(:has(.card__pop)) > img,
+.card__link.is-active .card__media:not(:has(.card__pop)) > img { transform: scale(1.035); }
 
 /* Layered covers: .card__plate is the cover without its title, .card__type holds
    the title as live text, .card__pop holds the device. */
@@ -496,6 +509,7 @@ p { margin: 0; }
   margin: -1.95cqi 0 0 -0.6cqi;
 }
 .card__link:hover .card__confetti i,
+.card__link.is-active .card__confetti i,
 .card__link:focus-visible .card__confetti i {
   transform: translate(calc(var(--dx) * 1cqi), calc(var(--dy) * 1cqi)) rotate(var(--r)) scale(1);
   transition: transform 0.75s cubic-bezier(0.2, 1.35, 0.4, 1) calc(60ms + var(--d, 0ms));
@@ -545,6 +559,7 @@ p { margin: 0; }
   transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
 }
 .card__link:hover .card__skeleton i,
+.card__link.is-active .card__skeleton i,
 .card__link:focus-visible .card__skeleton i {
   transform: scaleX(1);
   opacity: 1;
@@ -645,6 +660,7 @@ p { margin: 0; }
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 .card__link:hover .card__check,
+.card__link.is-active .card__check,
 .card__link:focus-visible .card__check {
   opacity: 1;
   transform: scale(1);
@@ -652,8 +668,10 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card__link:hover .card__skeleton i,
+  .card__link.is-active .card__skeleton i,
   .card__link:focus-visible .card__skeleton i { animation: none; transition-duration: 0.01s; }
   .card__link:hover .card__check,
+  .card__link.is-active .card__check,
   .card__link:focus-visible .card__check { transition-delay: 0s; }
 }
 
@@ -682,6 +700,7 @@ p { margin: 0; }
   transition: stroke-dashoffset 0.3s var(--ease), opacity 0.3s var(--ease);
 }
 .card__link:hover .card__scribble path,
+.card__link.is-active .card__scribble path,
 .card__link:focus-visible .card__scribble path {
   stroke-dashoffset: 0;
   opacity: 0.85;
@@ -699,8 +718,10 @@ p { margin: 0; }
   transform: scale(var(--pop-rest, 1));
   transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
 }
-.card__link:hover .card__pop { filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.3)); }
+.card__link:hover .card__pop,
+.card__link.is-active .card__pop { filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.3)); }
 .card__link:hover .card__pop img,
+.card__link.is-active .card__pop img,
 .card__link:focus-visible .card__pop img { transform: scale(calc(var(--pop-rest, 1) * var(--pop-scale, 1.09))); }
 
 /* Card deck (Capital One): items rest hidden behind the device (.card__pop sits
@@ -726,6 +747,7 @@ p { margin: 0; }
   transition: transform 0.35s var(--ease);
 }
 .card__link:hover .card__deck > *,
+.card__link.is-active .card__deck > *,
 .card__link:focus-visible .card__deck > * {
   transform: translate(var(--dx, 0%), calc(-150% + var(--rise, 0%))) rotate(var(--rot));
   transition: transform 0.6s cubic-bezier(0.34, 1.45, 0.5, 1) calc(60ms + var(--delay, 0ms));
@@ -907,6 +929,7 @@ p { margin: 0; }
 .hi-plane-link:hover .hi-plane { transform: translate(2px, -2px) rotate(-6deg); }
 .hi-plane-link.is-gone .hi-plane { opacity: 0; transition: none; animation: none; }   /* it is the plane that's flying */
 #story { scroll-margin-top: 5.5rem; }
+#work { scroll-margin-top: var(--hdr, 65px); }
 
 /* The flight itself, drawn in page coordinates so it can travel past the fold */
 .fly { position: absolute; left: 0; top: 0; z-index: 15; pointer-events: none; overflow: visible; display: none; }
@@ -1486,7 +1509,7 @@ video.cs-loop {
     order: -1;
     max-width: 260px;
   }
-  .work-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: 1fr; row-gap: 4rem; }
   .hero__lottie { max-width: 380px; margin-inline: 0; }
   .prose__row { grid-template-columns: 1fr; }
   .cs-pair { grid-template-columns: 1fr; }
@@ -1511,10 +1534,13 @@ video.cs-loop {
   }
   .reveal { opacity: 1; transform: none; }
   .card__link:hover .card__pop img,
+  .card__link.is-active .card__pop img,
   .card__link:focus-visible .card__pop img { transform: scale(var(--pop-rest, 1)); }
   .card__link:hover .card__type *,
+  .card__link.is-active .card__type *,
   .card__link:focus-visible .card__type *,
   .card__link:hover .card__deck > *,
+  .card__link.is-active .card__deck > *,
   .card__link:focus-visible .card__deck > * { transform: none; }
 }
 

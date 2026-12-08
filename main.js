@@ -72,6 +72,58 @@
     var syncCue = function () { cue.classList.toggle("is-hidden", window.scrollY > 40); };
     syncCue();
     window.addEventListener("scroll", syncCue, { passive: true });
+
+    // Glide to the work section in script rather than following the #work link. Following the
+    // link changes the URL, and on phones the browser bar shrinks mid-scroll (changing the screen
+    // height), so the browser re-snaps to the anchor at the end: the "jump". Stop just below the
+    // sticky header, and let the covers know so they don't flash on and off as they fly past.
+    cue.addEventListener("click", function (e) {
+      var target = document.getElementById("work");
+      if (!target) return;
+      e.preventDefault();
+      var html = document.documentElement;
+      function targetTop() {
+        return Math.max(0, target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0));
+      }
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      html.classList.add("is-autoscrolling");
+      function finish() {
+        html.classList.remove("is-autoscrolling");
+        document.dispatchEvent(new Event("autoscroll:end"));
+      }
+
+      // Phones: a slower, eased glide drawn frame by frame (the browser's smooth scroll has a fixed,
+      // quick pace). The target is re-measured every frame, so the browser bar shrinking mid-way
+      // doesn't throw it off. Touching the screen hands control straight back.
+      if (!still && window.matchMedia("(hover: none)").matches) {
+        var from = window.scrollY, t0 = null, dur = 1400, cancelled = false;
+        var prevBehavior = html.style.scrollBehavior; html.style.scrollBehavior = "auto";
+        var cancel = function () { cancelled = true; };
+        window.addEventListener("touchstart", cancel, { passive: true, once: true });
+        var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };  // easeInOutCubic
+        requestAnimationFrame(function step(ts) {
+          if (cancelled) { html.style.scrollBehavior = prevBehavior; return finish(); }
+          if (!t0) t0 = ts;
+          var t = Math.min(1, (ts - t0) / dur);
+          window.scrollTo(0, from + (targetTop() - from) * ease(t));
+          if (t < 1) return requestAnimationFrame(step);
+          window.removeEventListener("touchstart", cancel);
+          html.style.scrollBehavior = prevBehavior;
+          finish();
+        });
+        return;
+      }
+
+      // Desktop (and reduced motion): the browser's own smooth scroll, or an instant jump.
+      window.scrollTo({ top: targetTop(), behavior: still ? "auto" : "smooth" });
+      var done = function () {
+        window.removeEventListener("scrollend", done);
+        clearTimeout(fallback);
+        finish();
+      };
+      var fallback = setTimeout(done, 1500);     // browsers without scrollend
+      window.addEventListener("scrollend", done);
+    });
   }
 
   /* ---- Homepage hero: a paper plane loops in and lands after "think." ----
@@ -85,7 +137,7 @@
       var anchor = thHero.querySelector(".th__anchor"), svg = thHero.querySelector(".th__flight");
       var trail = svg.querySelector(".th__trail"), mask = svg.querySelector(".th__mask"), plane = svg.querySelector(".th__plane");
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var flying = false, len = 0, end = { x: 0, y: 0 }, REST = -14;
+      var flying = false, cramped = false, len = 0, end = { x: 0, y: 0 }, REST = -14;
       function turn(a, b) { return (((b - a) % 360) + 540) % 360 - 180; }   // shortest signed angle
       function spline(pts) {                          // smooth curve through every point (no corners)
         var d = "M" + pts[0].x + " " + pts[0].y;
@@ -114,17 +166,27 @@
           p.push({ x: cx + 0.95 * r, y: cy + 1.35 * r });              // cross the incoming line and carry on
           return p;
         }
-        var r = 38, c = { x: end.x - 66, y: end.y + 96 };          // one loop, just below "think."
+        // Keep the loop clear of the intro text. On a wide window "think." ends to the right of the
+        // intro, so the loop sits just below it; on a narrower one the intro runs further right, so
+        // the loop (and where it joins the route) moves out past the intro's right edge.
+        var lede = thHero.querySelector(".th__lede"), lr = document.createRange(); lr.selectNodeContents(lede);
+        var textRight = Math.max(tb.right, lr.getBoundingClientRect().right) - hb.left;
+        var ledeTop = lr.getBoundingClientRect().top - hb.top;
+        var r = 38, clearX = textRight + 1.5 * r + 18, shifted = clearX + 40 > end.x - 66;
+        // Shifted: loop low and to the right, level with the incoming glide, then climb up to land.
+        var c = shifted ? { x: clearX, y: Math.max(end.y + 96, under - 1.25 * r + 6) } : { x: end.x - 66, y: end.y + 96 };
+        cramped = c.x + r + 40 > W;                                // no clear room: just hop into place
         var pts = [{ x: sx, y: sy }, { x: W * 0.24, y: under + 12 }, { x: past - 20, y: under + 4 }]
           .concat(curl(c.x, c.y, r))
-          .concat([{ x: c.x + r + 28, y: c.y + 0.35 * r }, { x: end.x + 4, y: end.y + 44 }, end]);
+          .concat([{ x: c.x + r + 28, y: c.y + 0.35 * r },
+                   { x: Math.max(end.x + 4, c.x - 10), y: Math.min(end.y + 44, ledeTop - 14) }, end]);
         var d = spline(pts);
         trail.setAttribute("d", d); mask.setAttribute("d", d);
         len = trail.getTotalLength(); mask.style.strokeDasharray = len + " " + len;
       }
       function place(p, a) { plane.setAttribute("transform", "translate(" + p.x + " " + p.y + ") rotate(" + a + ")"); }
       function rest() { place(end, REST); plane.classList.add("is-resting"); }
-      function narrow() { return window.innerWidth < 821; }
+      function narrow() { return window.innerWidth < 821 || cramped; }
       function hop() {
         trail.classList.add("is-faded"); place(end, REST);
         plane.classList.remove("is-resting", "is-hopping"); void plane.getBBox(); plane.classList.add("is-hopping");
@@ -216,6 +278,36 @@
     );
     reveals.forEach(function (el) {
       io.observe(el);
+    });
+  }
+
+  /* ---- Cover animations on touch screens ----
+     Phones have no hover, so a cover plays its hover animation while it sits across the
+     middle of the screen (a thin band at 45–55% of the viewport height), and resets once
+     it scrolls away. styles.css pairs every .card__link:hover rule with .card__link.is-active. */
+  var covers = document.querySelectorAll(".card__link .card__media");
+  if (covers.length && "IntersectionObserver" in window &&
+      window.matchMedia("(hover: none)").matches) {
+    var coverIO = new IntersectionObserver(
+      function (entries) {
+        // While "View selected work" glides down, covers fly past the middle: don't flash them.
+        if (document.documentElement.classList.contains("is-autoscrolling")) return;
+        entries.forEach(function (entry) {
+          entry.target.closest(".card__link").classList.toggle("is-active", entry.isIntersecting);
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    covers.forEach(function (el) {
+      coverIO.observe(el);
+    });
+    // Once the glide ends, set each cover from where it actually landed.
+    document.addEventListener("autoscroll:end", function () {
+      var mid = window.innerHeight / 2, band = window.innerHeight * 0.05;
+      covers.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        el.closest(".card__link").classList.toggle("is-active", r.top < mid + band && r.bottom > mid - band);
+      });
     });
   }
 })();

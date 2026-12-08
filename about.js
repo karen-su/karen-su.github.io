@@ -111,9 +111,14 @@
         var db = dl.getBoundingClientRect(), x = 14;
         stops = [].map.call(dl.querySelectorAll(":scope > div dt"), function (dt) { var b = dt.getBoundingClientRect(); return { x: x, y: b.top - db.top + b.height / 2 }; });
         stops.reverse();                                  // fly from Education (bottom) up to Now (top)
-        var pts = [{ x: x, y: stops[0].y + 40 }];          // take off from just below the list
+        // Take off from the bottom of the list (not a fixed distance below Education, which on
+        // phones, where each entry stacks to several lines, would end partway down its text).
+        var pts = [{ x: x, y: Math.max(stops[0].y + 24, db.height) }];
+        // A gentle sway between stops on one-line rows; on phones the gaps are tall, where a sway
+        // reads as a wobble, so the route runs straight.
+        var sway = innerWidth > 520 ? 1 : 0;
         for (var i = 0; i < stops.length; i++) {
-          if (i > 0) pts.push({ x: x + (i % 2 ? 4 : -3), y: (stops[i - 1].y + stops[i].y) / 2 });
+          if (i > 0) pts.push({ x: x + sway * (i % 2 ? 4 : -3), y: (stops[i - 1].y + stops[i].y) / 2 });
           pts.push(stops[i]);
         }
         var d = "M" + pts[0].x + " " + pts[0].y;
