@@ -1,160 +1,355 @@
-<!DOCTYPE HTML>
-<!--
-	Spectral by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Portfolio by Karen Su</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
-	<noscript>
-		<link rel="stylesheet" href="assets/css/noscript.css" />
-	</noscript>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-PYBCSN637Z"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() { dataLayer.push(arguments); }
-		gtag('js', new Date());
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karen Su — Principal Product Designer</title>
+  <meta name="description" content="Karen Su is a Principal Product Designer at Capital One in New York City. Selected work across fintech, design systems, and consumer apps." />
+  <link rel="canonical" href="https://karen-su.github.io/" />
 
-		gtag('config', 'G-PYBCSN637Z');
-	</script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Karen Su — Principal Product Designer" />
+  <meta property="og:description" content="Principal Product Designer at Capital One. Selected work across fintech, design systems, and consumer apps." />
+  <meta property="og:image" content="https://karen-su.github.io/assets/img/karen.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
+<body class="page-home">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Grainy orb: blur the colour, then scatter its pixels with fine noise for a speckled edge -->
+      <filter id="orb-grain" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="34" result="soft" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="soft" in2="noise" scale="58" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#work">Skip to work</a>
 
-<body class="landing is-preload">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="/"><span>Karen&nbsp;Su</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" type="button" hidden aria-label="Switch color theme" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
 
-	<!-- Page Wrapper -->
-	<div id="page-wrapper">
+  <main>
+    <!-- Hero: type-led on white, with two grainy pastel orbs on the right. A paper plane loops in
+         on load and lands after "think." (main.js); hover or tap it to fly it again. -->
+    <div class="th">
+      <div class="orbs" aria-hidden="true">
+        <svg class="orb orb--a" viewBox="0 0 600 600">
+          <g filter="url(#orb-grain)">
+            <circle cx="300" cy="300" r="190" style="fill: var(--o1)" />
+            <circle cx="380" cy="250" r="140" style="fill: var(--o2)" />
+            <circle cx="240" cy="380" r="120" style="fill: var(--o3)" />
+            <circle cx="330" cy="360" r="90" style="fill: var(--o4)" />
+            <circle cx="230" cy="220" r="80" style="fill: var(--o5)" />
+          </g>
+        </svg>
+        <svg class="orb orb--b" viewBox="0 0 600 600">
+          <g filter="url(#orb-grain)">
+            <circle cx="300" cy="300" r="180" style="fill: var(--o1)" />
+            <circle cx="360" cy="330" r="120" style="fill: var(--o2)" />
+            <circle cx="250" cy="260" r="100" style="fill: var(--o4)" />
+          </g>
+        </svg>
+      </div>
+      <section class="hero th__hero wrap" aria-labelledby="hero-heading">
+        <div class="th__text">
+          <p class="eyebrow">Principal Product Designer &middot; New York City</p>
+          <h1 id="hero-heading" class="th__h1">I design thoughtful digital experiences, grounded in how people <em>think</em>.<span class="th__anchor" aria-hidden="true"></span></h1>
+          <p class="lede th__lede">
+            I&rsquo;m Karen, an engineer turned designer with a background in
+            Cognitive&nbsp;Science.
+          </p>
+          <p class="th__now"><span>Currently</span> at Capital One, designing credit card applications</p>
+        </div>
+        <a class="scroll-cue" href="#work">
+          View selected work
+          <svg class="scroll-cue__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+        </a>
+        <svg class="th__flight" aria-hidden="true">
+          <defs><mask id="th-reveal" maskUnits="userSpaceOnUse"><path class="th__mask" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" /></mask></defs>
+          <path class="th__trail" mask="url(#th-reveal)" />
+          <g class="th__plane"><g class="th__plane-inner"><path d="M14 0 L-12 -10 L-6 0 L-12 10 Z" /><path d="M-6 0 H14" /></g></g>
+        </svg>
+      </section>
+    </div>
 
-		<!-- Header -->
-		<header id="header" class="alt">
-			<h1><a href="index.html">Karen Su</a></h1>
-			<nav id="nav">
-				<ul>
-					<li><a href="index.html">Home</a></li>
-					<li>
-						<div class="dropdown">
-							<!-- <a href="#">Work</a>
-												<ul class="dropdown-content">
-													<li><a href="UIUX.html">UI/UX</a></li>
-													<li><a href="development.html">Development</a></li> -->
-							<!-- <li><a href="#">Visual Art</a></li> -->
-							<!-- </ul> -->
-						</div>
-					</li>
-					<li><a href="about.html">About</a></li>
-				</ul>
-			</nav>
-		</header>
+    <!-- Work -->
+    <section class="work wrap" id="work" aria-labelledby="work-heading">
+      <div class="section-head reveal">
+        <h2 id="work-heading">Selected work</h2>
+      </div>
 
-		<!-- Banner -->
-		<section id="banner">
-			<div class="inner">
-				<div class="content">
-					<div class="row animation">
-						<div class="column col-8 col-12-medium col-12-small">
-							<br /> <br /> <br /> <br /> <br />
-							<h2>Hello there!</h2>
-							<p>I’m Karen, a UX Designer at Capital One.</p>
-						</div>
-						<div class="column col-4 col-12-medium col-12-small">
-							<iframe class="iframe-home" width="500" height="500"
-								src="https://embed.lottiefiles.com/animation/83602"></iframe>
-						</div>
-					</div>
-					<ul class="actions special">
-						<!-- <li><a href="#" class="button primary">See my work</a></li> -->
-					</ul>
-				</div>
-				<a href="#two" class="more scrolly">See my Design Work</a>
-		</section>
+      <ul class="work-grid">
+        <li class="card reveal">
+          <a class="card__link" href="cardhomepage.html" aria-label="Capital One Credit Card homepage case study">
+            <span class="card__media">
+              <img class="card__plate" src="assets/img/covers/capitalone-plate.png" width="1080" height="1080" loading="lazy"
+                   alt="Capital One Credit Card homepage cover" />
+              <!-- Three cards wait behind the monitor, then slide out past its top corners, like cards pulled from a wallet: two splay left, one right, leaving the middle clear for the title -->
+              <span class="card__deck" aria-hidden="true">
+                <img src="assets/img/covers/capitalone-card-venturex.png" width="300" height="189" loading="lazy" alt=""
+                     style="--x: 18%; --dx: -26%; --rot: -14deg; --delay: 0ms; --rise: -75%;" />
+                <img src="assets/img/covers/capitalone-card-quicksilver.png" width="300" height="189" loading="lazy" alt=""
+                     style="--x: 24%; --dx: -52%; --rot: 9deg; --delay: 70ms; --rise: 0%;" />
+                <img src="assets/img/covers/capitalone-card-savor.png" width="450" height="282" loading="lazy" alt=""
+                     style="--x: 82%; --dx: 30%; --rot: 15deg; --delay: 140ms; --rise: -75%;" />
+              </span>
+              <span class="card__type" aria-hidden="true">
+                <span class="card__title" style="--cover-ink: #fff;">
+                  <span class="card__title-main">Credit Card Homepage</span>
+                </span>
+              </span>
+              <!-- The monitor sits above the deck, so the cards stay hidden behind it at rest -->
+              <span class="card__pop" aria-hidden="true"
+                    style="--pop-clip: inset(36.6% 7.6% 5.1% 7.8% round 2.2%); --pop-origin: 50% 94.9%;">
+                <img src="assets/img/covers/capitalone-plate.png" width="1080" height="1080" loading="lazy" alt="" />
+              </span>
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">Capital One &middot; 2.5 years</span>
+            <span class="card__text">I redesigned the credit card homepage to help people find the right card with confidence.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">Redesign</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Design Systems</span>
+            </span>
+            <a class="card__cta" href="cardhomepage.html" tabindex="-1" aria-hidden="true">Read case study<svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </li>
 
-		<section id="two" class="wrapper alt style2">
+        <li class="card reveal">
+          <a class="card__link" href="prefill.html" aria-label="Prefill Framework case study">
+            <span class="card__media card__media--prefill" role="img" aria-label="Prefill Framework cover: a phone showing the prefill summary screen, where an applicant reviews and confirms their prefilled information">
+              <span class="card__type" aria-hidden="true">
+                <span class="card__title" style="--cover-ink: #1d3557;">
+                  <span class="card__title-main">Prefill Framework</span>
+                </span>
+              </span>
+              <!-- Skeleton rows behind the phone: they load in left to right on hover -->
+              <span class="card__skeleton" aria-hidden="true">
+                <i class="is-head" style="--y: 20; --w: 46; --d: 0ms"></i>
+                <i class="is-head is-sub" style="--y: 25; --w: 30; --d: 60ms"></i>
+                <i style="--y: 38; --w: 84; --d: 140ms"></i>
+                <i style="--y: 46; --w: 90; --d: 190ms"></i>
+                <i style="--y: 54; --w: 80; --d: 240ms"></i>
+                <i style="--y: 62; --w: 88; --d: 290ms"></i>
+                <i style="--y: 70; --w: 82; --d: 340ms"></i>
+                <i style="--y: 78; --w: 90; --d: 390ms"></i>
+                <i style="--y: 86; --w: 78; --d: 440ms"></i>
+              </span>
+              <!-- The framework's prefill summary screen (placeholder data) inside a phone -->
+              <span class="card__phone" aria-hidden="true">
+                <span class="card__screen">
+                  <img src="assets/img/prefill/cover-summary.jpg" width="387" height="1205" alt="" loading="lazy" />
+                </span>
+              </span>
+              <!-- Once the skeleton has loaded, a glowing check appears beside the phone -->
+              <span class="card__check" aria-hidden="true"></span>
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">Capital One &middot; 7 months</span>
+            <span class="card__text">I created a reusable framework to standardize how prefilled customer information is displayed.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">Redesign</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Strategy</span>
+              <span class="tag">Design Systems</span>
+            </span>
+            <a class="card__cta" href="prefill.html" tabindex="-1" aria-hidden="true">Read case study<svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </li>
 
-	</div>
+        <li class="card reveal">
+          <a class="card__link" href="creatacard.html" aria-label="American Greetings Creatacard case study">
+            <span class="card__media">
+              <img class="card__plate" src="assets/img/covers/creatacard-plate.png" width="1080" height="1080" loading="lazy"
+                   alt="American Greetings Creatacard cover" />
+              <!-- Confetti waits behind the monitor, then bursts up and out above it -->
+              <span class="card__confetti" aria-hidden="true">
+                <i style="--dx: -40; --dy: -20; --r: -30deg; --c: #ffd24d; --d: 0ms;"></i>
+                <i class="dot" style="--dx: -33; --dy: -27; --r: 50deg; --c: #ffffff; --d: 40ms;"></i>
+                <i class="strip" style="--dx: -27; --dy: -19; --r: 120deg; --c: #7fd6cf; --d: 20ms;"></i>
+                <i style="--dx: -21; --dy: -30; --r: -60deg; --c: #ffb3c8; --d: 60ms;"></i>
+                <i class="dot" style="--dx: -15; --dy: -22; --r: 200deg; --c: #ffd24d; --d: 10ms;"></i>
+                <i class="strip" style="--dx: -9; --dy: -33; --r: 80deg; --c: #ffffff; --d: 50ms;"></i>
+                <i style="--dx: -4; --dy: -24; --r: -140deg; --c: #b49cff; --d: 30ms;"></i>
+                <i class="dot" style="--dx: 2; --dy: -31; --r: 30deg; --c: #7fd6cf; --d: 0ms;"></i>
+                <i style="--dx: 8; --dy: -20; --r: -80deg; --c: #ffffff; --d: 70ms;"></i>
+                <i class="strip" style="--dx: 13; --dy: -31; --r: 160deg; --c: #ffd24d; --d: 20ms;"></i>
+                <i class="dot" style="--dx: 18; --dy: -26; --r: -20deg; --c: #ffb3c8; --d: 50ms;"></i>
+                <i style="--dx: 23; --dy: -32; --r: 95deg; --c: #b49cff; --d: 10ms;"></i>
+                <i style="--dx: 27; --dy: -19; --r: -110deg; --c: #ffd24d; --d: 40ms;"></i>
+                <i class="dot" style="--dx: 31; --dy: -31; --r: 60deg; --c: #ffffff; --d: 0ms;"></i>
+                <i style="--dx: 35; --dy: -42; --r: -45deg; --c: #7fd6cf; --d: 60ms;"></i>
+                <i class="strip" style="--dx: 38; --dy: -24; --r: 140deg; --c: #ffb3c8; --d: 30ms;"></i>
+                <i class="dot" style="--dx: 41; --dy: -35; --r: 20deg; --c: #ffd24d; --d: 70ms;"></i>
+                <i class="dot" style="--dx: -45; --dy: -8; --r: 70deg; --c: #ffb3c8; --d: 50ms;"></i>
+                <i class="strip" style="--dx: 45; --dy: -12; --r: -70deg; --c: #ffffff; --d: 20ms;"></i>
+                <i class="strip" style="--dx: -30; --dy: -28; --r: -15deg; --c: #ffd24d; --d: 80ms;"></i>
+              </span>
+              <span class="card__type" aria-hidden="true">
+                <span class="card__title" style="--cover-ink: #fff;">
+                  <span class="card__title-main">Creatacard</span>
+                </span>
+              </span>
+              <!-- Hover pop: a clipped copy of the cover, cut to the monitor, that scales up -->
+              <span class="card__pop" aria-hidden="true"
+                    style="--pop-clip: inset(36.6% 7.6% 5.1% 7.8% round 2.2%); --pop-origin: 50% 94.9%;">
+                <img src="assets/img/covers/creatacard-plate.png" width="1080" height="1080" loading="lazy" alt="" />
+              </span>
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">American Greetings Interactive &middot; 9 months</span>
+            <span class="card__text">I replatformed a digital-greetings editor around simplicity and confidence.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">Full Redesign</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Wireframing</span>
+            </span>
+            <a class="card__cta" href="creatacard.html" tabindex="-1" aria-hidden="true">Read case study<svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </li>
 
+        <li class="card reveal">
+          <a class="card__link" href="jlcolouring.html" aria-label="Jacquie Lawson Colouring case study">
+            <span class="card__media" style="background: #efdbcf;">
+              <img class="card__plate card__plate--hidden" src="assets/img/covers/jlcolouring-plate.png" width="1080" height="1080" loading="lazy"
+                   alt="Jacquie Lawson Colouring cover" />
+              <!-- Crayon scribbles draw themselves in behind the phone on hover -->
+              <svg class="card__scribble" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false">
+                <path pathLength="1" transform="translate(0 -90)" style="--c: #6fb2ae; --delay: 0ms;"
+                      d="M95 560 C140 420 230 380 250 470 C265 540 170 540 200 450 C230 360 340 330 380 400 C410 460 320 470 350 390 C380 310 520 300 540 370 C555 430 470 430 500 360 C530 290 670 290 690 360 C705 420 620 420 650 350 C680 280 820 300 830 380 C840 450 760 440 790 380 C830 300 960 350 990 470" />
+                <path pathLength="1" transform="translate(-45 0)" style="--c: #d9b04c; --delay: 280ms;"
+                      d="M70 690 L230 640 L80 760 L240 700 L90 840 L245 770 L100 920 L240 860" />
+                <path pathLength="1" transform="translate(25 0)" style="--c: #c4704c; --delay: 480ms;"
+                      d="M850 990 C830 890 1000 870 980 790 C960 710 840 750 880 670 C910 610 1010 630 1000 560" />
+              </svg>
+              <span class="card__type" aria-hidden="true">
+                <span class="card__title" style="--cover-ink: #a3563a;">
+                  <span class="card__title-main">Colouring App</span>
+                </span>
+              </span>
+              <span class="card__pop" aria-hidden="true"
+                    style="--pop-clip: inset(41.4% 25.6% 0% 25.8% round 9% 9% 0 0); --pop-origin: 50% 100%; --pop-rest: 1.15; --pop-scale: 1.05;">
+                <img src="assets/img/covers/jlcolouring-plate.png" width="1080" height="1080" loading="lazy" alt="" />
+              </span>
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">Jacquie Lawson &middot; 5 months</span>
+            <span class="card__text">I designed a calm, tactile colouring experience for a loyal, older audience.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">0-1</span>
+              <span class="tag">UX Research</span>
+              <span class="tag">Journey Mapping</span>
+              <span class="tag">Wireframing</span>
+            </span>
+            <a class="card__cta" href="jlcolouring.html" tabindex="-1" aria-hidden="true">Read case study<svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </li>
 
+        <!-- Hidden for now. Remove the comment markers to show it again.
+        <li class="card reveal">
+          <a class="card__link" href="sftool.html" aria-label="Sustainable Facilities Tool case study (password required)" data-locked="sftool" data-locked-title="Sustainable Facilities Tool">
+            <span class="card__media">
+              <img class="card__plate" src="assets/img/covers/sftool-plate.png" width="1080" height="1080" loading="lazy"
+                   alt="Sustainable Facilities Tool cover" />
+              <span class="card__type" aria-hidden="true">
+                <span class="card__title" style="--cover-ink: #62ad6f;">
+                  <span class="card__title-main">Sustainable Facilities Tool</span>
+                </span>
+              </span>
+              <span class="card__pop" aria-hidden="true"
+                    style="--pop-clip: inset(36.8% 0% 5.3% 33.1% round 2.2% 0 0 2.2%); --pop-origin: 100% 94.7%; --pop-scale: 1.08;">
+                <img src="assets/img/covers/sftool-plate.png" width="1080" height="1080" loading="lazy" alt="" />
+              </span>
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">GSA (via Noblis) &middot; 6 weeks</span>
+            <span class="card__text">I helped federal teams find sustainable building and procurement practices faster.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">Redesign</span>
+              <span class="tag">Wireframing</span>
+              <span class="tag">Visual Design</span>
+              <span class="tag">Code Implementation</span>
+            </span>
+            <a class="card__cta card__cta--locked" href="sftool.html" data-locked="sftool" data-locked-title="Sustainable Facilities Tool" tabindex="-1" aria-hidden="true"><svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.25a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Enter password</a>
+          </div>
+        </li>
+        -->
 
-	<div class="grid-container">
+        <!-- Hidden for now (school project). Remove the comment markers to show it again.
+        <li class="card reveal">
+          <a class="card__link" href="pocketgolf.html" aria-label="PocketGolf case study">
+            <span class="card__media">
+              <img src="assets/img/pocketgolf.png" width="1080" height="1080" loading="lazy"
+                   alt="PocketGolf cover" />
+            </span>
+          </a>
+          <div class="card__body">
+            <span class="card__meta">Innovation Software Solutions &middot; 4 weeks</span>
+            <span class="card__text">I designed a pocket assistant for scoring and tracking a round of golf.</span>
+            <span class="card__tags">
+              <span class="tag tag--type">0-1</span>
+              <span class="tag">Journey Mapping</span>
+              <span class="tag">UX Design</span>
+            </span>
+            <a class="card__cta" href="pocketgolf.html" tabindex="-1" aria-hidden="true">Read case study<svg class="card__cta-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </li>
+        -->
+      </ul>
+    </section>
 
-		<div class="grid-item"> <a href="creatacard.html">
-			<img class="individimg" src="images/creatacard/ag-cover.png" alt="">
+    <!-- About + contact (one closing section) -->
+    <section class="contact about wrap reveal" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Let&rsquo;s talk</h2>
+      <p>
+        Cognitive Science taught me how people think; Computer Science keeps me close
+        to what&rsquo;s buildable. Between them, my goal is simple: to improve people&rsquo;s
+        lives through positive design experiences. I&rsquo;m always open to conversations
+        about product design, research, and collaboration.
+      </p>
+      <div class="contact__actions">
+        <a class="contact__link" href="mailto:karensudesign@gmail.com">Email <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="contact__link" href="https://www.linkedin.com/in/karen-su/" rel="me">LinkedIn <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="contact__link contact__link--download" href="assets/KarenSu_Resume.pdf" download>Download resume (PDF) <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a>
+      </div>
+    </section>
+  </main>
 
-		</a></div>
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>&copy; <span id="year">2026</span> Karen Su <span class="sep" aria-hidden="true">&middot;</span> Designed by me, built with Claude Code, and fueled by many cups of coffee &#9749;</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
 
-		<div class="grid-item"> <a href="jlcolouring.html">
-				<img class="individimg" src="images/jlcolouring/jacquielawson-cover.png" alt="">
-
-			</a></div>
-
-		<div class="grid-item"> <a href="sftool.html">
-			<img src="images/sftool/sftool-cover.png" alt="">
-			
-			</a></div>
-
-		<div class="grid-item"><a href="pocketgolf.html">
-				<img class="individimg" src="images/pocketgolf/pocketgolf-cover.png" alt="">
-
-			</a></div>
-
-
-
-		<!-- <div class="grid-item">5</div>
-			<div class="grid-item">6</div>
-			<div class="grid-item">7</div>
-			<div class="grid-item">8</div>
-			<div class="grid-item">9</div> -->
-	</div>
-	</section>
-
-	</br>
-
-	<!-- Contact -->
-	<section class="wrapper style5">
-		<div class="inner">
-			<div class="contact">
-				<h2>Want to get in touch?</h2>
-				<div style="text-align:center;">
-					<a href="mailto: karensudesign@gmail.com" class="button fit primary">Email Me</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-
-	<!-- Footer -->
-	<footer id="footer">
-		<ul class="icons">
-			<!-- <li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li> -->
-			<!-- <li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li> -->
-			<li><a href="https://www.linkedin.com/in/karen-su/" class="icon brands fa-linkedin"><span
-						class="label">LinkedIn</span></a></li>
-			<li><a href="mailto:karensudesign@gmail.com" class="icon solid fa-envelope"><span
-						class="label">Email</span></a></li>
-		</ul>
-
-		<ul class="copyright">
-			<li>&copy; Karen Su. All rights reserved.</li>
-			<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-		</ul>
-	</footer>
-
-	</div>
-
-	<!-- Scripts -->
-	<script src="assets/js/jquery.min.js"></script>
-	<script src="assets/js/jquery.scrollex.min.js"></script>
-	<script src="assets/js/jquery.scrolly.min.js"></script>
-	<script src="assets/js/browser.min.js"></script>
-	<script src="assets/js/breakpoints.min.js"></script>
-	<script src="assets/js/util.js"></script>
-	<script src="assets/js/main.js"></script>
-
+  <script src="lock-data.js" defer></script>
+  <script src="lock.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
-
 </html>

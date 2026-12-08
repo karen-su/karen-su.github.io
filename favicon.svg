@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">
+  <!-- Paper plane outline, tilted up like the one on the About page. Transparent inside.
+       On dark browser tabs the outline switches to a lighter blue so it stays visible. -->
+  <style>
+    .p { fill: none; stroke: #2e5e9e; stroke-linejoin: round; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) { .p { stroke: #8fb0e0; } }
+  </style>
+  <g transform="rotate(-26) scale(1.05)">
+    <path class="p" d="M14 0 L-12 -10 L-6 0 L-12 10 Z" stroke-width="2.6"/>
+    <path class="p" d="M-6 0 H14" stroke-width="2.2"/>
+  </g>
+</svg>
